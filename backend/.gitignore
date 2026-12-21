@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 运行时数据（不入库）：向量库/应用库/注册表等全部运行时生成
+# （默认 Chroma 本地库 / 可选 pgvector；SQLite 应用库；kb_registry/api_profile 等 JSON）
+data/*
+!data/.gitkeep
+api_test/*
+!api_test/test_wiki_routing.py
+
+# 标准源文件（PDF，本地上传或 OSS 直链导入，不入库）
+dataset/*
+!dataset/.gitkeep
+
+# 运行时临时文件（不入库）
+dataset/**/.Temp/
+# 敏感配置（严禁入库）
+.env
+*.env
+.env.local
+.env.*.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+#本地文件补全URL插件
+match_oss_files.py
+
+# 本地测试与临时诊断脚本（不入库）
+tmp_*
+local_test_*.py
+cleanup_orphan_test_docs.py
+scripts/test_kb_files_api.py
+
+# scripts 本地运行报告/日志产物（不入库）
+scripts/*_report.txt
+scripts/*.log

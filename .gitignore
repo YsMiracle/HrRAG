@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+
+# 环境与日志
+.env
+*.log
+.DS_Store
+
+# 后端运行时数据（向量库 / 应用库 / 注册表等，运行时生成）
+backend/data/*
+!backend/data/.gitkeep
+backend/dataset/*
+!backend/dataset/.gitkeep
+
+# 临时文件
+_debug_*
+*.tmp

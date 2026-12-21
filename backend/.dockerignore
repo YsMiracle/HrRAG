@@ -1,0 +1,64 @@
+# 与 .gitignore 对齐：CI 从 git 仓库构建时本就没有这些文件，
+# 此文件让【本地 docker build】产物与 CI 一致，并排除本地特有的大文件/敏感文件。
+# 注意：data/kb 分片是 data-seed 的设计来源（git 已跟踪），必须保留进镜像。
+
+# 版本库元数据（本地 backend 为 submodule，.git 可达数百 MB）
+.git
+.gitignore
+.gitattributes
+
+# 标准源 PDF（gitignore 已排除；v4 构建统一走 OSS 直链，运行时不需要）
+dataset/
+
+# Python 缓存 / 虚拟环境
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+venv/
+.venv/
+env/
+
+# 敏感配置（严禁打进镜像）
+.env
+*.env
+.env.local
+.env.*.local
+
+# 运行时数据（gitignore 已排除；向量库数据运行时生成）
+data/chroma/
+data/vector_store/
+data/graph_rag/
+data/app.db
+data/.temp/
+data/wiki_completions/
+data/kb/page_images.json
+data/build_failures.json
+
+# 本地测试与临时诊断脚本（不入库，也不需要进镜像）
+api_test/
+tmp_*
+local_test_*.py
+cleanup_orphan_test_docs.py
+match_oss_files.py
+scripts/*_report.txt
+scripts/*.log
+
+# IDE / 系统文件
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 文档/日志/表格等非运行时产物（沿用旧版排除项）
+*.md
+*.log
+*.xlsx
+Dockerfile
+.dockerignore
+tests/
+_rebuild_profile.py
+_patch_asyncio.py

@@ -1,0 +1,73 @@
+# ============================================================
+# HrRAG 开源版一键部署
+#
+# 快捷开始：
+#   1. 复制 backend/.env.example 为 backend/.env，填入 LLM_API_KEY（百炼 API Key）
+#   2. docker compose up -d --build
+#   3. 打开 http://localhost:8080
+#
+# 默认使用本地 Chroma 向量库 + SQLite，无需任何外部数据库。
+# 如需 pgvector：docker compose --profile pgvector up -d --build
+#   并在 backend/.env 设置 VECTOR_STORE_BACKEND=polar、POLARDB_HOST=pgvector
+# ============================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      # 国内构建加速可放开：
+      # args:
+      #   PIP_INDEX_URL: https://mirrors.aliyun.com/pypi/simple/
+    env_file:
+      - path: ./backend/.env
+        required: false
+    # 配置统一走 backend/.env（LLM_API_KEY / VECTOR_STORE_BACKEND 等）。
+    # 注意：如需在此处 environment 覆盖，勿用 ${VAR:-} 空默认值——会覆盖 .env 同名键。
+    volumes:
+      - hrrag-data:/app/data
+    ports:
+      - "8000:8000"   # API / Swagger 文档（http://localhost:8000/docs）
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      # 国内构建加速可放开：
+      # args:
+      #   NPM_REGISTRY: https://registry.npmmirror.com
+    environment:
+      BACKEND_SERVICE: backend
+    ports:
+      - "8080:80"     # Web 入口（http://localhost:8080）
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # 可选：pgvector 向量库（--profile pgvector 启用）
+  pgvector:
+    image: pgvector/pgvector:pg16
+    profiles: ["pgvector"]
+    environment:
+      POSTGRES_DB: ${POLARDB_DATABASE:-hrrag}
+      POSTGRES_USER: ${POLARDB_USER:-postgres}
+      POSTGRES_PASSWORD: ${POLARDB_PASSWORD:-hrrag123}
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POLARDB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  hrrag-data:
+  pgvector-data:

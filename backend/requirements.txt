@@ -1,0 +1,60 @@
+# ── 核心检索 ──
+pdfplumber>=0.10.0
+openai>=1.0.0
+numpy>=1.24.0
+requests>=2.31.0
+httpx>=0.27.0
+rich>=13.0.0
+python-docx>=1.0.0
+pymupdf>=1.23.0
+
+# ── API 服务 ──
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+pydantic>=2.0.0
+
+# ── 认证 / 数据库 ──
+sqlalchemy>=2.0
+python-jose[cryptography]
+bcrypt>=4.0.0
+python-multipart
+# PostgreSQL 驱动（可选 pgvector 向量库 / PG 应用库时使用；默认 SQLite 无需连接）
+psycopg2-binary>=2.9
+
+# ── 本地向量库（默认后端，零外部服务依赖）──
+chromadb>=0.5.0
+
+# ── 工程化优化：缓存 / 队列（可选 Redis，未配置时自动退化进程内 LRU）──
+redis>=5.0.0
+
+# ── Nacos 配置中心（可选集成，默认关闭，全部配置走环境变量）──
+# 锁定 0.1.x：HTTP 长轮询协议（仅依赖 8848 端口）；
+# 0.2.x 改用 gRPC(9848+)，若服务端仅开放 8848 会连不上
+nacos-sdk-python>=0.1.13,<0.2
+pyyaml>=6.0
+
+# ── OSS 批量导入（可选：知识库管理页批量拉取源文件）──
+oss2>=2.18.0
+# 上传 xlsx 提取 OSS 目录前缀（批量构建）：解析 .xlsx 单元格
+openpyxl>=3.1.0
+
+# ── GraphRAG（知识图谱构建与图算法）──
+networkx>=3.0
+
+# ── 图片溯源高亮：本地 OCR 快照 PNG 行坐标 ↔ chunk 文本匹配，零 VLM/API 花费 ──
+# rapidocr 为 onnx 本地推理；opencv 供服务内 cv2.imdecode 解码快照 PNG。
+# Linux 容器侧用 opencv-python-headless（无 libGL 依赖）；
+# Windows 本地开发用完整版 opencv-python（Windows 无 libGL 问题）。
+rapidocr-onnxruntime>=1.3.0 ; sys_platform == "win32"
+opencv-python>=4.8.0 ; sys_platform == "win32"
+opencv-python-headless>=4.8.0 ; sys_platform != "win32"
+# rapidocr-onnxruntime 的真实依赖：Linux 下由 Dockerfile 以 --no-deps 安装
+#（避免其拉入需要 libGL 的 opencv-python），故在此显式补齐（与其 setup.py
+# 同步维护）；Windows 下 pip 自动解析，重复无害。
+onnxruntime>=1.7.0
+Pillow
+six
+pyclipper>=1.2.1
+Shapely
+
+# ── 可选集成见 requirements-extras.txt（OTS 页面快照等）──

@@ -1,0 +1,7 @@
+# 可选集成依赖（按需安装：pip install -r requirements-extras.txt）
+
+# ── OTS 页面快照（图片溯源可选数据源：外部 OCR 平台写入 Tablestore，
+#    docId+pageSeq→pageKey 映射 + OSS 签名直链；未安装/未配置时自动降级本地渲染）──
+# 注意：tablestore 依赖 protobuf，可能与 google-api-core/proto-plus 的版本要求
+# 存在告警（protobuf>=6.x），但不影响 tablestore 与本项目现有依赖正常运行。
+tablestore>=5.4.0
