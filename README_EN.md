@@ -21,6 +21,10 @@ to deliver high-quality answers with traceable page/clause-level evidence.
 
 ## Architecture
 
+**End-to-end RAG knowledge-query architecture** (intent routing · dual-lane knowledge bases · retrieval · answering · evaluation):
+
+![RAG full-chain knowledge query architecture](docs/architecture.png)
+
 ```mermaid
 graph TB
     A[React + Vite Frontend] --> B[FastAPI Backend]
@@ -30,6 +34,22 @@ graph TB
     B --> F[LLM Service: OpenAI-compatible API<br/>Alibaba Cloud Model Studio by default]
     B --> G[KB Building: PDF → PageIndex → Vectorization]
 ```
+
+## Results Highlights
+
+Platform capabilities are validated by **4 ablation groups × 2,000 questions** and **6 comparative groups × 100 questions** (10,000+ LLM-as-judge verdicts in total, same judge model and criteria):
+
+| Experiment | Result |
+|------------|--------|
+| Small model + full RAG chain vs strongest web-search LLM | Accuracy **83% vs 55%** (+28pp), hallucination rate **2% vs 36%**, quality score 7.33 vs 3.94 |
+| Wiki intent routing (ablation-verified) | Net accuracy gain **+7.9pp** (per-question win/loss 590 : 215) |
+| A-RAG agentic second-round recall (ablation-verified) | Net accuracy gain **+3.2pp** (per-question win/loss 459 : 227) |
+| GraphRAG independent chain (ablation-verified) | Accuracy **+11.0pp** (high precision, high cost: 86.4% success rate, ×3.6 latency) |
+| Stability | **99.08%** success rate over 8,000 real calls; zero empty answers on main API successful samples |
+
+> Web-search direct answering suffers 36%–51% hallucination on numeric table-lookup questions (stale data / mixed sources / fabrication),
+> which is unacceptable for industrial numeric scenarios; the platform's four-step traceability chain
+> (inline 【Source N】 citations → source-number mapping → evidence images → original-page localization) keeps every number auditable.
 
 ## Quick Start
 
@@ -162,6 +182,7 @@ With cloud resources available, **no code changes are needed** — just fill in 
 │   ├── infra/             # Cache, queues and other infrastructure
 │   └── .env.example       # Config template (copy to .env)
 ├── frontend/              # React + Vite + TypeScript frontend
+├── docs/                  # Architecture diagram & doc assets
 ├── docker-compose.yml     # One-command deploy (backend + frontend + optional pgvector)
 ├── start_server.bat       # Windows one-click backend start
 └── start_frontend.bat     # Windows one-click frontend start
