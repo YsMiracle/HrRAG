@@ -81,7 +81,7 @@ import { IconUser, IconChat, IconDoc, IconBolt, IconChart } from '../components/
 
 type Tab = 'stats' | 'users' | 'logs' | 'settings';
 
-const API_PROFILE_STORAGE_KEY = 'epistis_api_profile';
+const API_PROFILE_STORAGE_KEY = 'hrrag_api_profile';
 
 // 评测参数（全局限速）字段定义：主/图谱统一受同组并发上限约束
 const EVAL_PARAM_FIELDS: {
@@ -680,7 +680,7 @@ export default function Admin() {
   // PUT 响应已更新本地状态，重复 GET 反而可能用旧数据覆盖新状态
   useEffect(() => {
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'epistis_api_profile' && e.newValue && tab === 'settings') {
+      if (e.key === 'hrrag_api_profile' && e.newValue && tab === 'settings') {
         if (canConfigModel) { loadApiProfile(); loadProviders(); }
         if (isAdmin) {
           loadBuildConfig();  // 构建参数随 profile 同步刷新

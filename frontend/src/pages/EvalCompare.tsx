@@ -42,7 +42,7 @@ const UAT_MODELS = [
   { id: 'deepseek-r1', name: 'DeepSeek-R1' },
 ];
 
-const API_PROFILE_STORAGE_KEY = 'epistis_api_profile';
+const API_PROFILE_STORAGE_KEY = 'hrrag_api_profile';
 const MAX_COLS = 5;
 
 // 回答质量分档颜色：0-2.5 错误(红) / 2.5-5 不完整(橙) / 5-7.5 基本正确(蓝) / 7.5-10 正确(绿)

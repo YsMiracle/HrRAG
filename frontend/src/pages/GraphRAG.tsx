@@ -37,7 +37,7 @@ const UAT_MODELS = [
   { id: 'deepseek-v3', name: 'DeepSeek-V3' },
   { id: 'deepseek-r1', name: 'DeepSeek-R1' },
 ];
-const API_PROFILE_STORAGE_KEY = 'epistis_api_profile';
+const API_PROFILE_STORAGE_KEY = 'hrrag_api_profile';
 
 // ── 类型定义 ──
 interface GraphConversation {
@@ -1193,7 +1193,7 @@ function GraphRAGInner() {
   // ══════════════════════════════════════════════════════════════════════
   return (
     <div className={`graph-rag-page ${theme}`}>
-      <AppTopBar brand="Epistis" />
+      <AppTopBar brand="HrRAG" />
       <div className="graph-subnav">
         <div className="graph-subnav-tabs">
           <button className={`seg-btn ${activeTab === 'graph' ? 'active' : ''}`} onClick={() => setActiveTab('graph')}>图谱浏览</button>

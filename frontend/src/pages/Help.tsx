@@ -35,7 +35,7 @@ const SECTIONS: Section[] = [
     steps: [
       { icon: '📚', title: '进入知识库', desc: '点击顶部导航栏的"知识库"按钮，进入知识库管理页面。', stepImg: '/manual/kb-step-enter.png' },
       { icon: '📤', title: '上传文件', desc: '点击"上传文件"，支持单个 PDF 文件或包含多个 PDF 的 ZIP 压缩包批量上传。', tag: '支持 ZIP', stepImg: '/manual/kb-step-upload.png' },
-      { icon: '⚙️', title: '选择切片方式', desc: '每个文档可单独选择解析模式：Epistis（结构化多级分块）或 SimpleRAG（快速向量切片）。', stepImg: '/manual/kb-step-split.png' },
+      { icon: '⚙️', title: '选择切片方式', desc: '每个文档可单独选择解析模式：HrRAG（结构化多级分块）或 SimpleRAG（快速向量切片）。', stepImg: '/manual/kb-step-split.png' },
       { icon: '🔨', title: '执行解析', desc: '点击文档行右侧"重新解析"按钮，系统自动提取文档内容、分块并写入向量数据库。', stepImg: '/manual/kb-step-parse.png' },
       { icon: '✅', title: '验证分块', desc: '解析完成后查看"分块数"列是否正常（>0）。点击"查看分块"可预览具体内容。', stepImg: '/manual/kb-step-verify.png' },
       { icon: '🔍', title: '知识检索', desc: '切换到"知识检索"标签，输入问题测试召回效果，验证文档已被正确索引。', stepImg: '/manual/kb-step-search.png' },
@@ -99,7 +99,7 @@ const SECTION_IMAGES: Record<string, { src: string; caption: string }[]> = {
   kb: [
     { src: '/manual/kb-doc-1.png', caption: '文档管理 — 标准文件列表（含分块数、切片方法、解析状态）' },
     { src: '/manual/kb-doc-2.png', caption: '文档管理 — 导入文档与操作按钮（重新解析 / 查看分块 / 删除）' },
-    { src: '/manual/kb-search.png', caption: '知识检索 — 召回结果验证（Epistis 多级索引 + 属性路由规则）' },
+    { src: '/manual/kb-search.png', caption: '知识检索 — 召回结果验证（HrRAG 多级索引 + 属性路由规则）' },
     { src: '/manual/kb-access-1.png', caption: '接入管理（一）' },
     { src: '/manual/kb-access-2.png', caption: '接入管理（二）' },
   ],
@@ -208,7 +208,7 @@ export default function Help() {
         <div className="help-page-breadcrumb">
           <button className="help-back-link" onClick={() => navigate(-1)}><IconChevronLeft size={15} />返回</button>
           <span className="help-bread-sep">/</span>
-          <span>Epistis</span>
+          <span>HrRAG</span>
           <span className="help-bread-sep">/</span>
           <span className="help-bread-cur">使用手册</span>
         </div>
@@ -263,9 +263,9 @@ export default function Help() {
             ref={(el) => { sectionRefs.current['overview'] = el; }}
             className="help-section"
           >
-            <h1 className="help-h1">Epistis 使用手册</h1>
+            <h1 className="help-h1">HrRAG 使用手册</h1>
             <p className="help-intro-text">
-              Epistis 是一套面向非结构化工业用品文档的知识库问答系统，集成了层次化检索、知识库管理、
+              HrRAG 是一套面向非结构化工业用品文档的知识库问答系统，集成了层次化检索、知识库管理、
               自动化评测等功能。本手册介绍平台各功能模块的使用流程。
             </p>
 

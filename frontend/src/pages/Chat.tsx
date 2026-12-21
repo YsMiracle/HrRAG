@@ -615,7 +615,7 @@ const UAT_MODELS = [
   { id: 'deepseek-r1', name: 'DeepSeek-R1' },
 ];
 
-const API_PROFILE_STORAGE_KEY = 'epistis_api_profile';
+const API_PROFILE_STORAGE_KEY = 'hrrag_api_profile';
 
 // ── 图谱溯源（GraphRAG）展示：与图谱模块窗口口径一致 ──
 interface GraphSource {
@@ -1076,12 +1076,12 @@ export default function Chat() {
   const modelTouchedRef = useRef(false);
   // ── 问答模式：HrRAG（主问答）/ GraphRAG（图谱问答），持久化 ──
   const [mode, setMode] = useState<'hrrag' | 'graphrag' | 'fusion'>(() => {
-    const saved = localStorage.getItem('epistis_chat_mode');
+    const saved = localStorage.getItem('hrrag_chat_mode');
     return saved === 'graphrag' || saved === 'fusion' ? saved : 'hrrag';
   });
   // ── Wiki 文件路由：三态──null 跟随系统设置（默认，管理开关开启即全员启用）；true/false 显式开/关──
   const [wikiRouting, setWikiRouting] = useState<boolean | null>(() => {
-    const saved = localStorage.getItem('epistis_wiki_routing');
+    const saved = localStorage.getItem('hrrag_wiki_routing');
     return saved === '1' ? true : saved === '0' ? false : null;
   });
   // ── 图谱 / 融合流式溯源状态 ──
@@ -1338,7 +1338,7 @@ export default function Chat() {
         ? 'graphrag'
         : conv.title.startsWith('[Fusion] ') ? 'fusion' : 'hrrag';
       setMode(nextMode);
-      localStorage.setItem('epistis_chat_mode', nextMode);
+      localStorage.setItem('hrrag_chat_mode', nextMode);
     }
     setSelectedTrace(null);
     setSelectedMsgId(null);
@@ -1374,7 +1374,7 @@ export default function Chat() {
     if (next === mode) return;
     if (isStreaming) resetStreamingState(null);
     setMode(next);
-    localStorage.setItem('epistis_chat_mode', next);
+    localStorage.setItem('hrrag_chat_mode', next);
     setActiveId(null);
     setMessages([]);
     setTraceHistory([]);
@@ -2846,8 +2846,8 @@ export default function Chat() {
                 onChange={(v) => {
                   const next = v === 'auto' ? null : v === 'on';
                   setWikiRouting(next);
-                  if (next === null) localStorage.removeItem('epistis_wiki_routing');
-                  else localStorage.setItem('epistis_wiki_routing', next ? '1' : '0');
+                  if (next === null) localStorage.removeItem('hrrag_wiki_routing');
+                  else localStorage.setItem('hrrag_wiki_routing', next ? '1' : '0');
                 }}
                 disabled={sending || mode === 'graphrag'}
               />

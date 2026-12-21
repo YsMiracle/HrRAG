@@ -1,6 +1,6 @@
 **English** | [简体中文](README.md)
 
-# HrRAG (Epistis) — Hierarchical Retrieval-Augmented Q&A Platform for Standards Documents
+# HrRAG — Hierarchical Retrieval-Augmented Q&A Platform for Standards Documents
 
 HrRAG is an open-source RAG question-answering and evaluation platform built for **standards & specification documents** (e.g., national-standard PDFs).
 It parses PDFs into a hierarchical knowledge base (document → chapter → clause/table, aka *PageIndex*),

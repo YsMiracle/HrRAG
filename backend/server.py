@@ -623,7 +623,7 @@ def _warmup_connections() -> None:
 
 
 app = FastAPI(
-    title="Epistis API",
+    title="HrRAG API",
     description=(
         "非结构化标准文件知识问答系统（开源版）— 层次化检索 API\n\n"
         "## 服务地址\n\n"

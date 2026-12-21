@@ -73,7 +73,7 @@ const LABEL_MAP: Record<string, { text: string; cls: string }> = {
   skipped:       { text: '跳过',  cls: 'label-unknown' },
 };
 
-const API_PROFILE_STORAGE_KEY = 'epistis_api_profile';
+const API_PROFILE_STORAGE_KEY = 'hrrag_api_profile';
 
 // 回答质量分档颜色：0-2.5 错误(红) / 2.5-5 不完整(橙) / 5-7.5 基本正确(蓝) / 7.5-10 正确(绿)
 function qualityColor(score: number): string {
@@ -1206,7 +1206,7 @@ export default function Eval() {
   return (
     <div className="eval-layout">
       {/* 顶部栏 */}
-      <AppTopBar brand="Epistis" />
+      <AppTopBar brand="HrRAG" />
 
       <div className="eval-body">
         {/* 左侧配置面板 */}

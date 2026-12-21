@@ -36,7 +36,7 @@ function formatClock(d: Date) {
 export interface AppTopBarProps {
   /** 自定义退出逻辑；默认清空登录态并跳转 /login */
   onLogout?: () => void;
-  /** 品牌名，默认 Epistis */
+  /** 品牌名，默认 HrRAG */
   brand?: string;
 }
 
@@ -44,7 +44,7 @@ export interface AppTopBarProps {
  * 全站共享顶栏（参照 cosmos 风格）：
  * 左侧斜切品牌板 + 分段导航 pill；右侧状态胶囊、实时时钟、分段主题开关、用户 chip。
  */
-export default function AppTopBar({ onLogout, brand = 'Epistis' }: AppTopBarProps) {
+export default function AppTopBar({ onLogout, brand = 'HrRAG' }: AppTopBarProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [theme, toggleTheme] = useTheme();

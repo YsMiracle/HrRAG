@@ -57,7 +57,7 @@ export default function Login() {
       <div className="login-card">
         <div className="login-brand">
           <span className="login-brand-mark"><IconLogo size={26} /></span>
-          <span className="login-brand-name">Epistis</span>
+          <span className="login-brand-name">HrRAG</span>
         </div>
         <h1>欢迎回来</h1>
         <p>面向非结构化工业用品文档的知识库问答系统</p>

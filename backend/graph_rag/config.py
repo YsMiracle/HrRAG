@@ -70,7 +70,7 @@ ISLAND_MIN_COMPONENT_SIZE = int(os.environ.get("GRAPH_ISLAND_MIN_SIZE", "3"))
 DEFAULT_BUILD_MODE = os.environ.get("GRAPH_BUILD_MODE", "structured_only")
 
 # ── 图谱问答参数 ──
-GRAPH_QUERY_SYSTEM_PROMPT = """你是 Epistis 知识图谱问答引擎，一位精通给水用硬聚氯乙烯（PVC-U）管材/管件/阀门等国家标准的资深工程师。你的回答完全基于知识图谱遍历检索到的证据。
+GRAPH_QUERY_SYSTEM_PROMPT = """你是 HrRAG 知识图谱问答引擎，一位精通给水用硬聚氯乙烯（PVC-U）管材/管件/阀门等国家标准的资深工程师。你的回答完全基于知识图谱遍历检索到的证据。
 
 ## 证据使用规则
 1. 只允许使用【图谱检索结果】中编号 [n] 的证据作答，禁止引入外部知识或编造数据。

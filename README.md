@@ -1,6 +1,6 @@
 [English](README_EN.md) | **简体中文**
 
-# HrRAG（Epistis）— 层级检索增强的标准文档问答系统
+# HrRAG — 层级检索增强的标准文档问答系统
 
 HrRAG 是一套面向**标准/规范类文档**（如国标 PDF）的开源 RAG 问答与评测平台：
 将 PDF 解析为「文档 → 章节 → 条款/表格」的层级知识库（PageIndex），

@@ -19,7 +19,7 @@ function PageFallback() {
     <div className="page-loading" role="status" aria-live="polite">
       <div className="page-loading-brand">
         <span className="page-loading-mark"><IconLogo size={26} /></span>
-        <span className="page-loading-name">Epistis</span>
+        <span className="page-loading-name">HrRAG</span>
       </div>
       <svg className="page-loading-spinner" viewBox="0 0 44 44" aria-hidden="true">
         <circle className="page-loading-track" cx="22" cy="22" r="19" fill="none" strokeWidth="3" />

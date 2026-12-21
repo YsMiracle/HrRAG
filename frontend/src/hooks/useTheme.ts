@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 
-const THEME_STORAGE_KEY = 'epistis_theme';
+const THEME_STORAGE_KEY = 'hrrag_theme';
 
 export type Theme = 'dark' | 'light';
 
